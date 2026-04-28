@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Digital - الوكالة الرقمية المتكاملة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --bg-body: #fdfdfd;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --whatsapp: #25d366;
+            --facebook: #1877f2;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Noto Sans Arabic', sans-serif;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* القائمة العلوية والهيدر */
+        header {
+            background: var(--nav-bg);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 10px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area img {
+            height: 80px; /* الحجم المناسب للهيدر */
+            width: auto;
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 5% 60px;
+            text-align: center;
+            background: radial-gradient(circle at top right, #eff6ff, transparent);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* الأقسام */
+        section {
+            padding: 80px 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-main);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            width: 50%;
+            height: 4px;
+            background: var(--primary);
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            border-radius: 2px;
+        }
+
+        /* شبكة المشاريع */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid #edf2f7;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+        }
+
+        .card-body h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* أزرار العمل */
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-wa { background-color: var(--whatsapp); color: white; }
+        .btn-fb { background-color: var(--facebook); color: white; }
+        .btn:hover { opacity: 0.85; }
+
+        /* تواصل معنا */
+        #contact {
+            background: #f1f5f9;
+            border-radius: 30px;
+            margin-bottom: 80px;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* WhatsApp Floating */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--whatsapp);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            text-decoration: none;
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: white;
+            border-top: 1px solid #edf2f7;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 20px; }
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="682685462_1304238815137566_5069150734480630627_n.jpg" alt="Mark Digital Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">الصفحة الرئيسية</a></li>
+                <li><a href="#projects">المشاريع الخاصة بنا</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>MARK <span>DIGITAL</span></h1>
+        <p>وكالة رقمية متكاملة لخدمات كتابة المحتوى، التصميم الإبداعي، إدارة المبيعات، والنمو الرقمي.</p>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <h2>أحدث أعمالنا</h2>
+        </div>
+        
+        <div class="projects-grid">
+            
+            <!-- مشاريع آلاء أحمد -->
+            <div class="card">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/1362946500365317930" class="card-img" alt="">
+                <div class="card-body">
+                    <h3>Mido El Mansoury Mobile Store</h3>
+                    <p>تصميم هوية بصرية كاملة وإدارة منصات التواصل لبراند الهواتف مع التركيز على الأجهزة الحديثة (Realme, Oppo).</p>
+                    <div class="card-actions">
+                        <a href="https://wa.me/201029871397" class="btn btn-wa"><i class="fab fa-whatsapp"></i> اطلب الخدمة</a>
+                        <a href="https://www.facebook.com/markdigitalmarkdigi" class="btn btn-fb"><i class="fab fa-facebook"></i> فيسبوك</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/6097979708523099298" class="card-img" alt="">
+                <div class="card-body">
+                    <h3>Cilantro & Tabasco Campaign</h3>
+                    <p>حملات إبداعية تعتمد على التلاعب بالصور (Manipulation) للمشروبات والمنتجات الغذائية العالمية.</p>
+                    <div class="card-actions">
+                        <a href="https://wa.me/201029871397" class="btn btn-wa"><i class="fab fa-whatsapp"></i> اطلب الخدمة</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مشاريع محمد عبد الحي -->
+            <div class="card">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/10342399262128553097" class="card-img" alt="[Image of Creative Writing]">
+                <div class="card-body">
+                    <h3>صناعة السيناريو الإبداعي</h3>
+                    <p>كتابة نصوص إعلانية (Scripts) مبنية على سيكولوجية المستهلك لتحويل المتابعين إلى عملاء أوفياء.</p>
+                    <div class="card-actions">
+                        <a href="https://wa.me/201029871397" class="btn btn-wa"><i class="fab fa-whatsapp"></i> اطلب الخدمة</a>
+                        <a href="https://www.facebook.com/markdigitalmarkdigi" class="btn btn-fb"><i class="fab fa-facebook"></i> فيسبوك</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مشاريع عبد الرحمن علي -->
+            <div class="card">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/13293006289016518905" class="card-img" alt="[Image of Real Estate Campaign]">
+                <div class="card-body">
+                    <h3>التسويق العقاري (Capital Home)</h3>
+                    <p>إدارة مبيعات وتوليد عملاء محتملين لأكبر المشاريع العقارية في الشيخ زايد وأكتوبر مع تحقيق مستهدفات بيعية قياسية.</p>
+                    <div class="card-actions">
+                        <a href="https://wa.me/201029871397" class="btn btn-wa"><i class="fab fa-whatsapp"></i> اطلب الخدمة</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/8134741505262544792" class="card-img" alt="">
+                <div class="card-body">
+                    <h3>Code School Branding</h3>
+                    <p>إطلاق الهوية الرقمية لمنصات تعليم البرمجة وتصميم رحلة العميل من البداية وحتى التسجيل.</p>
+                    <div class="card-actions">
+                        <a href="https://wa.me/201029871397" class="btn btn-wa"><i class="fab fa-whatsapp"></i> اطلب الخدمة</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <h2>تواصل معنا الآن</h2>
+            <p>فريقنا مستعد لتحليل مشروعك وتقديم الاستشارة الأنسب لنمو علامتك التجارية.</p>
+        </div>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-phone" style="color: var(--primary);"></i> 201029871397+
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-facebook" style="color: var(--facebook);"></i> markdigitalmarkdigi
+            </div>
+        </div>
+        <div style="margin-top: 30px;">
+            <a href="https://wa.me/201029871397" style="background: var(--whatsapp); color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; display: inline-block;">ارسل لنا رسالة مباشرة</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة لشركة Mark Digital © 2026</p>
+    </footer>
+
+    <a href="https://wa.me/201029871397" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
